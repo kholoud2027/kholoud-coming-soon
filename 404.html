@@ -118,18 +118,47 @@ html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;-webkit-tap-
 .key.dn{transform:translateY(2px);fill:#F2B84B}
 .fall{transform-origin:50% 0%;transition:rotate .5s cubic-bezier(.3,1.5,.5,1),translate .5s}
 .lg{animation:lg 3.2s ease-in-out infinite}
-.amrIn{opacity:0;scale:.2;transform-origin:50% 50%;transition:opacity .5s ease,scale .5s ease}
-body.amr .amrIn{opacity:1;scale:1;animation:amrPop .8s cubic-bezier(.3,1.9,.5,1)}
-@keyframes amrPop{0%{scale:.1;rotate:-25deg;opacity:0}60%{opacity:1}100%{scale:1;rotate:0deg;opacity:1}}
+#amr{overflow:visible}
+.amrPop{transform-origin:240px 240px;transition:scale .7s cubic-bezier(.3,1.7,.5,1)}
+body.amr .amrPop{scale:1.7}
+.amrFx{opacity:0;transition:opacity .5s}
+body.amr .amrFx{opacity:1}
 .amrHalo{transform-origin:50% 50%;animation:amrHalo 1.4s ease-in-out infinite}
-@keyframes amrHalo{0%,100%{scale:.9;opacity:.55}50%{scale:1.15;opacity:1}}
-.amrRays{transform-origin:50% 50%;animation:rot 9s linear infinite}
-.amrShine{animation:amrShine 1.7s ease-in-out infinite}
-@keyframes amrShine{0%{translate:-150px 0}55%,100%{translate:400px 0}}
+@keyframes amrHalo{0%,100%{scale:.9;opacity:.5}50%{scale:1.12;opacity:1}}
+.amrRays{transform-origin:120px 120px;animation:rot 9s linear infinite}
 .amrStar{transform-origin:50% 50%;animation:amrStar 1.1s ease-in-out var(--s,0s) infinite}
 @keyframes amrStar{0%,100%{scale:.2;opacity:0}50%{scale:1;opacity:1}}
-.amrLens{animation:amrLens 1.2s ease-in-out infinite}
-@keyframes amrLens{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+.amrCurl{transform-origin:50% 50%;animation:amrPulse 4.4s ease-in-out var(--p,0s) infinite}
+@keyframes amrPulse{0%,86%,100%{scale:1}93%{scale:1.08}}
+body.amr .amrCurl{animation:amrCurlIn .5s cubic-bezier(.3,1.6,.6,1) var(--d,1s) both,amrPulse 2.2s ease-in-out calc(var(--d,1s) + .9s) infinite}
+@keyframes amrCurlIn{from{scale:0}to{scale:1}}
+.amrLeg{stroke-dasharray:120;stroke-dashoffset:0}
+body.amr .amrLeg{animation:amrLeg 1.2s ease-out both}
+@keyframes amrLeg{0%,33%{stroke-dashoffset:120}100%{stroke-dashoffset:0}}
+.amrWire{stroke-dasharray:195;opacity:0}
+body.amr .amrWire{animation:amrWire 1.6s linear both}
+@keyframes amrWire{0%{stroke-dashoffset:195;opacity:1}50%,75%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.amrNode{opacity:0}
+body.amr .amrNode{animation:amrNode 1.6s linear both}
+@keyframes amrNode{0%,44%{opacity:0}56%,75%{opacity:1}100%{opacity:0}}
+body.amr .amrNodeTop{animation-name:amrNodeTop}
+@keyframes amrNodeTop{0%{opacity:0}6%,75%{opacity:1}100%{opacity:0}}
+.amrLens{transform-origin:50% 50%}
+body.amr .amrLens{animation:amrLensIn .4s cubic-bezier(.3,1.6,.6,1) var(--d,1.9s) both}
+@keyframes amrLensIn{from{scale:0}to{scale:1}}
+body.amr .amrBridge{animation:amrFade .2s linear 2.2s both}
+body.amr .amrCur{animation:amrFade .05s linear 2.8s both}
+@keyframes amrFade{from{opacity:0}to{opacity:1}}
+body.amr .amrChev{animation:amrChev .3s ease-out 2.5s both}
+@keyframes amrChev{from{opacity:0;translate:-6px 0}to{opacity:1;translate:0 0}}
+.amrBlink{animation:amrBlink 1s step-end infinite}
+@keyframes amrBlink{0%{opacity:1}55%{opacity:0}}
+.amrL2,.amrL3,.amrR2,.amrR3{opacity:0}
+.amrL1{animation:amrCycA 6s infinite}.amrL2{animation:amrCycB 6s infinite}.amrL3{animation:amrCycC 6s infinite}
+.amrR1{animation:amrCycA 4.8s infinite}.amrR2{animation:amrCycB 4.8s infinite}.amrR3{animation:amrCycC 4.8s infinite}
+@keyframes amrCycA{0%{opacity:0;translate:0 5px}4%,30%{opacity:1;translate:0 0}34%,100%{opacity:0;translate:0 -5px}}
+@keyframes amrCycB{0%,33%{opacity:0;translate:0 5px}37%,63%{opacity:1;translate:0 0}67%,100%{opacity:0;translate:0 -5px}}
+@keyframes amrCycC{0%,66%{opacity:0;translate:0 5px}70%,96%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -5px}}
 @keyframes lg{0%,100%{filter:drop-shadow(0 0 3px rgba(242,184,75,.4))}50%{filter:drop-shadow(0 0 10px rgba(253,209,73,.95))}}
 .red{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(120% 100% at 50% 50%,rgba(255,40,80,.05) 30%,rgba(255,30,70,.5) 100%)}
 [data-mode=alert] .red,[data-mode=mess] .red{animation:redp .6s ease-in-out infinite}
@@ -186,8 +215,7 @@ body.amr .amrIn{opacity:1;scale:1;animation:amrPop .8s cubic-bezier(.3,1.9,.5,1)
 <radialGradient id="gC"><stop offset="0" stop-color="#5CE1FF" stop-opacity=".45"/><stop offset="1" stop-color="#5CE1FF" stop-opacity="0"/></radialGradient>
 <linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#FF5C8A"/><stop offset=".25" stop-color="#F2B84B"/><stop offset=".5" stop-color="#6FE0A0"/><stop offset=".75" stop-color="#5CE1FF"/><stop offset="1" stop-color="#9B7BFF"/></linearGradient>
 <radialGradient id="gA"><stop offset="0" stop-color="#FF6A1F" stop-opacity=".75"/><stop offset=".6" stop-color="#F2B84B" stop-opacity=".3"/><stop offset="1" stop-color="#F2B84B" stop-opacity="0"/></radialGradient>
-<linearGradient id="gS" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<clipPath id="amrClip"><rect x="-8" y="-8" width="256" height="256" rx="44"/></clipPath>
+<clipPath id="amrLegs"><rect x="0" y="100" width="240" height="122"/></clipPath>
 </defs>
 <path id="dim" fill-rule="evenodd" d="M-400 -1400H1600V1100H-400Z M262 130H938V430H262Z" fill="#05080D" opacity=".62"/>
 <g id="wall">
@@ -201,20 +229,20 @@ body.amr .amrIn{opacity:1;scale:1;animation:amrPop .8s cubic-bezier(.3,1.9,.5,1)
 <g id="rowsC"></g><rect id="cursor" class="cur" x="292" y="180" width="7" height="10" fill="#F2B84B"/>
 <g class="vb" transform="translate(556 146)"><g class="float"><rect x="0" y="0" width="92" height="150" rx="12" fill="#0B1118" stroke="#F2B84B" stroke-width="2"/><svg x="5" y="9" width="82" height="133" viewBox="0 0 82 133"><image href="data:image/webp;base64,UklGRtYCAABXRUJQVlA4IMoCAADQGQCdASpoAKoAPsFWpk2npKOmKNeakPAYCWUtgYk80SWXUBCRSo+4fcX/d+Gbi8W0L9C99DfROLXLnNel3xIoEu3rAYmkX9V3oOGLJeWIDuNaDXELjCMfhSNR7EbA5f0F2k97wRFpV6ZUq45NGtDF0ggLtYX7sM1xhk5NLaSLonhnQjuhEb8pU10hdQr3hdqtjof5lw8KTreV+gKatoGXIkERNuuRTdwHo+SEsW8/5fT6c6Ly9fh0zqCXp+FgU0IF80yKYrrhFwiqNRmhmPg/6p+OoTNLwAD+9oEIA7So9P6MFIucnxDdi05c5CjAG3Gdbb1Ykeq1O1WRsDW5kGhU3vfCM0KntYvQsOe9hBJ6bW7qx57aP2ZW1nKUoPi7kuGvYr5d1mI0Lh+NmNPIWOlap1PF61+UN01JoymvJSgnGYFPD39Cf1znq8KuQI8JlHj6DDZ37dpO6/+A3T1z70rnBj5g3n7HOfhoFd9BCvbRxKj3YGSUHppnI/jZrkiCyv0yoFvyThMq02TuuT2C6YgxjXncennZUs7xZq4Gd6MKPRz6wHYepiU+F5xpmyFTUPswrr99jXIzWnDDbU7Ew12mrVjVy9GAiHe8M+KCHrUUHbVnzQ+yRqwABdiGO7dQTigQHw+7ZNV3SBrYIKEh3sE3Js9/ivMzvvWOveYiVtFUzyPwiruu59aQNghINTZ0dbl4Nmiu0oYQmmtz9Pp76eS0IJFqpJ6ho5ZHspSc4NNq3ZYF40J0xHI4rxnb/RLFCIrFVWvuzry0Y33yyrCGH3VpLTw5mG2iiSg3KZKJr9Vpt2dS9JfBBTcaDOaZVpLzafipXV5CVAEPjmTazI4XbHcMgpiNpsCDGgivTx5frP0yNcq9mYr3N8Y26/S31KtzbC5ZYuSvw1w/jaLTRpXuI7vxTTAjN08sjlwOoGhMyo1nPTpkXq3SvVtAAAA=" width="82" height="133" preserveAspectRatio="xMidYMid slice"/></svg><rect x="34" y="3.5" width="24" height="3" rx="1.5" fill="#2D3A4D"/></g></g>
 <g class="warn" transform="translate(790 215)"><path d="M0 -62 L64 50 H-64Z" fill="#FF3B5C" stroke="#FFD0D8" stroke-width="5" stroke-linejoin="round"/><rect x="-6" y="-26" width="12" height="42" rx="6" fill="#fff"/><circle cx="0" cy="32" r="7" fill="#fff"/></g>
-<g class="ok" transform="translate(790 215)"><circle r="62" fill="#6FE0A0"/><path d="M-30 2 L-8 26 L32 -22" fill="none" stroke="#05301A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g id="amr" class="vb" transform="translate(812 300) scale(.48)"><g class="amrIn">
-<circle class="amrHalo" cx="120" cy="120" r="170" fill="url(#gA)"/>
-<g class="amrRays" opacity=".5"><path d="M120 120 L104 -70 L136 -70Z M120 120 L310 104 L310 136Z M120 120 L136 310 L104 310Z M120 120 L-70 136 L-70 104Z M120 120 L243 -27 L266 -4Z M120 120 L266 244 L243 267Z M120 120 L-3 267 L-26 244Z M120 120 L-26 -4 L-3 -27Z" fill="#FDD149"/></g>
-<rect x="-8" y="-8" width="256" height="256" rx="44" fill="#21140C" stroke="#FF6A1F" stroke-width="6"/>
-<path d="M68 128L102 128L64 222L30 222ZM172 128L138 128L176 222L210 222ZM99 24a21 21 0 1 0 42 0a21 21 0 1 0-42 0M96 50a24 24 0 1 0 48 0a24 24 0 1 0-48 0M82 36a22 22 0 1 0 44 0a22 22 0 1 0-44 0M114 36a22 22 0 1 0 44 0a22 22 0 1 0-44 0M68 56a24 24 0 1 0 48 0a24 24 0 1 0-48 0M124 56a24 24 0 1 0 48 0a24 24 0 1 0-48 0M55 80a25 25 0 1 0 50 0a25 25 0 1 0-50 0M135 80a25 25 0 1 0 50 0a25 25 0 1 0-50 0M86 76a20 20 0 1 0 40 0a20 20 0 1 0-40 0M114 76a20 20 0 1 0 40 0a20 20 0 1 0-40 0M46 106a24 24 0 1 0 48 0a24 24 0 1 0-48 0M146 106a24 24 0 1 0 48 0a24 24 0 1 0-48 0M79 98a17 17 0 1 0 34 0a17 17 0 1 0-34 0M127 98a17 17 0 1 0 34 0a17 17 0 1 0-34 0M46 122a20 20 0 1 0 40 0a20 20 0 1 0-40 0M154 122a20 20 0 1 0 40 0a20 20 0 1 0-40 0" fill="#F4ECDD"/>
-<g class="amrLens"><rect x="58" y="112" width="56" height="40" rx="12" fill="#FF6A1F"/><rect x="126" y="112" width="56" height="40" rx="12" fill="#FF6A1F"/><path d="M113 127q7-7 14 0" fill="none" stroke="#FF6A1F" stroke-width="6" stroke-linecap="round"/></g>
-<path d="M74 123h14M80 132h21M80 141h11" fill="none" stroke="#3B2314" stroke-width="4.5" stroke-linecap="round"/>
-<rect x="149" y="118" width="10" height="9" rx="2.5" fill="#3B2314"/><rect x="137" y="137" width="10" height="9" rx="2.5" fill="#3B2314"/><rect x="161" y="137" width="10" height="9" rx="2.5" fill="#3B2314"/>
-<path d="M154 127v5M142 137v-5h24v5" fill="none" stroke="#3B2314" stroke-width="3.2" stroke-linejoin="round"/>
-<path d="M105 175l9 7l-9 7M121 189h15" fill="none" stroke="#FF6A1F" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-<g clip-path="url(#amrClip)"><polygon class="amrShine" points="0,-20 56,-20 -44,262 -100,262" fill="url(#gS)"/></g>
-<g fill="#fff"><path class="amrStar" d="M-14 -34 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 l16 -6Z"/><path class="amrStar" style="--s:-.4s" d="M252 30 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5Z"/><path class="amrStar" style="--s:-.75s" d="M236 226 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 l15 -6Z"/><path class="amrStar" style="--s:-.2s" d="M-20 210 l4 11 l11 4 l-11 4 l-4 11 l-4 -11 l-11 -4 l11 -4Z"/></g>
-</g></g>
+<svg id="amr" x="812" y="300" width="115" height="115" viewBox="0 0 240 240" overflow="visible"><g class="amrPop vb">
+<g class="amrFx"><circle class="amrHalo" cx="120" cy="120" r="175" fill="url(#gA)"/><g class="amrRays vb" opacity=".4"><path d="M120 120 L104 -70 L136 -70Z M120 120 L310 104 L310 136Z M120 120 L136 310 L104 310Z M120 120 L-70 136 L-70 104Z M120 120 L243 -27 L266 -4Z M120 120 L266 244 L243 267Z M120 120 L-3 267 L-26 244Z M120 120 L-26 -4 L-3 -27Z" fill="#FDD149"/></g></g>
+<path class="amrWire" d="M47 222L120 42" fill="none" stroke="#FF6A1F" stroke-width="2" stroke-linecap="round"/><path class="amrWire" d="M193 222L120 42" fill="none" stroke="#FF6A1F" stroke-width="2" stroke-linecap="round"/>
+<rect class="amrNode" x="116" y="38" width="8" height="8" rx="2" fill="#FF6A1F"/><rect class="amrNode amrNodeTop" x="43" y="214" width="8" height="8" rx="2" fill="#FF6A1F"/><rect class="amrNode amrNodeTop" x="189" y="214" width="8" height="8" rx="2" fill="#FF6A1F"/>
+<g clip-path="url(#amrLegs)"><path class="amrLeg" d="M43.75 230L88.3 120" fill="none" stroke="#F4ECDD" stroke-width="31.5"/><path class="amrLeg" d="M196.25 230L151.7 120" fill="none" stroke="#F4ECDD" stroke-width="31.5"/></g>
+<circle class="amrCurl" cx="120" cy="24" r="21" fill="#F4ECDD" style="--d:1.48s;--p:-0.00s"/><circle class="amrCurl" cx="104" cy="36" r="22" fill="#F4ECDD" style="--d:1.42s;--p:-0.37s"/><circle class="amrCurl" cx="136" cy="36" r="22" fill="#F4ECDD" style="--d:1.42s;--p:-0.74s"/><circle class="amrCurl" cx="120" cy="50" r="24" fill="#F4ECDD" style="--d:1.36s;--p:-1.11s"/><circle class="amrCurl" cx="92" cy="56" r="24" fill="#F4ECDD" style="--d:1.30s;--p:-1.48s"/><circle class="amrCurl" cx="148" cy="56" r="24" fill="#F4ECDD" style="--d:1.30s;--p:-1.85s"/><circle class="amrCurl" cx="106" cy="76" r="20" fill="#F4ECDD" style="--d:1.24s;--p:-2.22s"/><circle class="amrCurl" cx="134" cy="76" r="20" fill="#F4ECDD" style="--d:1.24s;--p:-2.59s"/><circle class="amrCurl" cx="80" cy="80" r="25" fill="#F4ECDD" style="--d:1.18s;--p:-2.96s"/><circle class="amrCurl" cx="160" cy="80" r="25" fill="#F4ECDD" style="--d:1.18s;--p:-3.33s"/><circle class="amrCurl" cx="96" cy="98" r="17" fill="#F4ECDD" style="--d:1.12s;--p:-3.70s"/><circle class="amrCurl" cx="144" cy="98" r="17" fill="#F4ECDD" style="--d:1.12s;--p:-4.07s"/><circle class="amrCurl" cx="70" cy="106" r="24" fill="#F4ECDD" style="--d:1.06s;--p:-0.04s"/><circle class="amrCurl" cx="170" cy="106" r="24" fill="#F4ECDD" style="--d:1.06s;--p:-0.41s"/><circle class="amrCurl" cx="66" cy="122" r="20" fill="#F4ECDD" style="--d:1.00s;--p:-0.78s"/><circle class="amrCurl" cx="174" cy="122" r="20" fill="#F4ECDD" style="--d:1.00s;--p:-1.15s"/>
+<g class="amrLens"><rect x="58" y="112" width="56" height="40" rx="12" fill="#FF6A1F"/><path class="amrL1" d="M74 123h14M80 132h21M80 141h11" fill="none" stroke="#3B2314" stroke-width="4.5" stroke-linecap="round"/><path class="amrL2" d="M75 143v-9M86 143v-21M97 143v-14" fill="none" stroke="#3B2314" stroke-width="6" stroke-linecap="round"/><g class="amrL3" fill="#3B2314"><rect x="69" y="121" width="13" height="22" rx="3"/><rect x="86" y="121" width="17" height="9" rx="3"/><rect x="86" y="134" width="17" height="9" rx="3"/></g></g>
+<g class="amrLens" style="--d:2s"><rect x="126" y="112" width="56" height="40" rx="12" fill="#FF6A1F"/><g class="amrR1"><rect x="149" y="118" width="10" height="9" rx="2.5" fill="#3B2314"/><rect x="137" y="137" width="10" height="9" rx="2.5" fill="#3B2314"/><rect x="161" y="137" width="10" height="9" rx="2.5" fill="#3B2314"/><path d="M154 127v5M142 137v-5h24v5" fill="none" stroke="#3B2314" stroke-width="3.2" stroke-linejoin="round"/></g><path class="amrR2" d="M142 121h12M142 128.5h24M142 136h17M142 143.5h9" fill="none" stroke="#3B2314" stroke-width="4" stroke-linecap="round"/><path class="amrR3" d="M142 133l8 8l15-17" fill="none" stroke="#3B2314" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path class="amrBridge" d="M113 127q7-7 14 0" fill="none" stroke="#FF6A1F" stroke-width="6" stroke-linecap="round"/>
+<path class="amrChev" d="M105 175l9 7l-9 7" fill="none" stroke="#FF6A1F" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="amrCur"><path class="amrBlink" d="M121 189h15" fill="none" stroke="#FF6A1F" stroke-width="5.5" stroke-linecap="round"/></g>
+<g class="amrFx" fill="#fff"><path class="amrStar" d="M-14 -34 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 l16 -6Z"/><path class="amrStar" style="--s:-.4s" d="M252 30 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5Z"/><path class="amrStar" style="--s:-.75s" d="M236 226 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 l15 -6Z"/><path class="amrStar" style="--s:-.2s" d="M-20 210 l4 11 l11 4 l-11 4 l-4 11 l-4 -11 l-11 -4 l11 -4Z"/></g>
+</g></svg>
+<g class="ok" transform="translate(742 196)"><circle r="54" fill="#6FE0A0"/><path d="M-26 2 L-7 23 L28 -19" fill="none" stroke="#05301A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
 </g>
 </g>
 <g id="low">
