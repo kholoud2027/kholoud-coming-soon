@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <title>Neutral profile avatar</title>
+  <defs>
+    <clipPath id="avatar-circle"><circle cx="128" cy="128" r="120"/></clipPath>
+  </defs>
+  <g transform="translate(32 32) scale(0.75)">
+  <circle cx="128" cy="128" r="120" fill="#FDD149"/>
+  <g fill="#18212A" clip-path="url(#avatar-circle)">
+    <circle cx="128" cy="99" r="37"/>
+    <path d="M48 248v-28c0-43 32-69 80-69s80 26 80 69v28H48Z"/>
+  </g>
+  </g>
+</svg>

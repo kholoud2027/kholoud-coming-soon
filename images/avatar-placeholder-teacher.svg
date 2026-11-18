@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <title>Teacher profile avatar</title>
+  <defs>
+    <clipPath id="teacher-avatar-circle"><circle cx="128" cy="128" r="120"/></clipPath>
+  </defs>
+  <g transform="translate(32 32) scale(0.75)">
+  <circle cx="128" cy="128" r="120" fill="#FDD149"/>
+  <g fill="#18212A" clip-path="url(#teacher-avatar-circle)">
+    <circle cx="128" cy="99" r="37"/>
+    <path d="M48 248v-28c0-43 32-69 80-69s80 26 80 69v28H48Z"/>
+    <path d="m128 41 48 18-48 18-48-18 48-18Z"/>
+    <path d="M99 69v10c16 9 42 9 58 0V69l-29 11-29-11Z"/>
+    <path d="M173 59h5v28h-5z"/>
+    <path d="M175.5 83c-3 0-5 3-5 6v8h10v-8c0-3-2-6-5-6Z"/>
+  </g>
+  </g>
+</svg>
